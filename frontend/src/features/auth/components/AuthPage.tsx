@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useState, useEffect, useRef } from "react"
 import { motion } from "framer-motion"
 import { Button } from "../../../components/ui/button"
 import { Input } from "../../../components/ui/input"
@@ -10,15 +10,32 @@ export function AuthPage() {
   const [isSignUp, setIsSignUp] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
   const navigate = useNavigate()
+  const timeoutRef = useRef<number | null>(null)
+
+  // Cleanup timeout on unmount
+  useEffect(() => {
+    return () => {
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current)
+      }
+    }
+  }, [])
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setIsLoading(true)
+    
+    // Clear any existing timeout
+    if (timeoutRef.current) {
+      clearTimeout(timeoutRef.current)
+    }
+    
     // Mock authentication - in real app, this would call your auth service
-    setTimeout(() => {
+    timeoutRef.current = setTimeout(() => {
       setIsLoading(false)
       // Navigate to dashboard using client-side routing
       navigate('/dashboard', { replace: true })
+      timeoutRef.current = null
     }, 2000)
   }
 
