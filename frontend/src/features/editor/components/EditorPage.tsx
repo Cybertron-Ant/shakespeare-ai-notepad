@@ -91,7 +91,11 @@ export function EditorPage() {
   useEffect(() => {
     if (!isNewNote && (note.title || note.content)) {
       const timer = setTimeout(() => {
-        setLastSaved(new Date())
+        const now = new Date()
+        // Update note's updatedAt timestamp
+        setNote(prev => ({ ...prev, updatedAt: now }))
+        // Update last saved indicator
+        setLastSaved(now)
       }, 2000)
       return () => clearTimeout(timer)
     }
