@@ -8,7 +8,7 @@ const testimonials = [
     name: "Sarah Chen",
     role: "Content Marketing Manager",
     company: "TechCorp",
-    avatar: "/avatars/sarah.jpg",
+    avatar: "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=150&h=150&fit=crop&crop=face",
     content: "Shakespear AI has revolutionized how I create content. The AI suggestions are incredibly accurate and save me hours of work every week.",
     rating: 5
   },
@@ -16,7 +16,7 @@ const testimonials = [
     name: "Marcus Rodriguez",
     role: "Freelance Writer",
     company: "Independent",
-    avatar: "/avatars/marcus.jpg",
+    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face",
     content: "As a freelance writer, this tool is a game-changer. The tone adjustment feature helps me match any client's voice perfectly.",
     rating: 5
   },
@@ -24,7 +24,7 @@ const testimonials = [
     name: "Emily Watson",
     role: "Research Analyst",
     company: "DataInsights",
-    avatar: "/avatars/emily.jpg",
+    avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop&crop=face",
     content: "The automatic summarization feature is incredible. I can process research papers in minutes instead of hours.",
     rating: 5
   },
@@ -32,7 +32,7 @@ const testimonials = [
     name: "David Kim",
     role: "Startup Founder",
     company: "InnovateLab",
-    avatar: "/avatars/david.jpg",
+    avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face",
     content: "Our entire team uses Shakespear AI for documentation and brainstorming. It's become essential to our workflow.",
     rating: 5
   },
@@ -40,7 +40,7 @@ const testimonials = [
     name: "Lisa Thompson",
     role: "Journalist",
     company: "NewsDaily",
-    avatar: "/avatars/lisa.jpg",
+    avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150&h=150&fit=crop&crop=face",
     content: "The semantic search is phenomenal. I can find any piece of information from my notes instantly, even from months ago.",
     rating: 5
   },
@@ -48,7 +48,7 @@ const testimonials = [
     name: "Alex Johnson",
     role: "Academic Researcher",
     company: "University",
-    avatar: "/avatars/alex.jpg",
+    avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&h=150&fit=crop&crop=face",
     content: "This has transformed my research process. The AI helps me organize complex ideas and generate new insights.",
     rating: 5
   }
