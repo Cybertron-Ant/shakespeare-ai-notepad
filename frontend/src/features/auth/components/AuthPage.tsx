@@ -4,11 +4,12 @@ import { Button } from "../../../components/ui/button"
 import { Input } from "../../../components/ui/input"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../../../components/ui/card"
 import { Sparkles, Mail, Lock, User, ArrowLeft } from "lucide-react"
-import { Link } from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
 
 export function AuthPage() {
   const [isSignUp, setIsSignUp] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
+  const navigate = useNavigate()
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -16,8 +17,8 @@ export function AuthPage() {
     // Mock authentication - in real app, this would call your auth service
     setTimeout(() => {
       setIsLoading(false)
-      // Redirect to dashboard
-      window.location.href = '/dashboard'
+      // Navigate to dashboard using client-side routing
+      navigate('/dashboard', { replace: true })
     }, 2000)
   }
 
