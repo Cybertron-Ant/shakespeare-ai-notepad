@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { motion } from "framer-motion"
+import { motion, AnimatePresence } from "framer-motion"
 import { Button } from "../ui/button"
 import { Menu, X, Sparkles } from "lucide-react"
 import { Link } from "react-router-dom"
@@ -74,36 +74,38 @@ export function Header() {
         </div>
 
         {/* Mobile Menu */}
-        {isMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3 }}
-            className="md:hidden border-t border-gray-200 py-4"
-          >
-            <nav className="flex flex-col gap-4">
-              {navigation.map((item) => (
-                <a
-                  key={item.name}
-                  href={item.href}
-                  className="text-gray-700 hover:text-primary-600 transition-colors font-medium py-2"
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  {item.name}
-                </a>
-              ))}
-              <div className="flex flex-col gap-2 pt-4 border-t border-gray-200">
-                <Button variant="ghost" className="justify-start" asChild>
-                  <Link to="/auth">Sign In</Link>
-                </Button>
-                <Button className="justify-start" asChild>
-                  <Link to="/auth">Get Started</Link>
-                </Button>
-              </div>
-            </nav>
-          </motion.div>
-        )}
+        <AnimatePresence>
+          {isMenuOpen && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.3 }}
+              className="md:hidden border-t border-gray-200 py-4"
+            >
+              <nav className="flex flex-col gap-4">
+                {navigation.map((item) => (
+                  <a
+                    key={item.name}
+                    href={item.href}
+                    className="text-gray-700 hover:text-primary-600 transition-colors font-medium py-2"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    {item.name}
+                  </a>
+                ))}
+                <div className="flex flex-col gap-2 pt-4 border-t border-gray-200">
+                  <Button variant="ghost" className="justify-start" asChild>
+                    <Link to="/auth">Sign In</Link>
+                  </Button>
+                  <Button className="justify-start" asChild>
+                    <Link to="/auth">Get Started</Link>
+                  </Button>
+                </div>
+              </nav>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </header>
   )
