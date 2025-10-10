@@ -146,12 +146,12 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
             </Button>
             
             {/* Search */}
-            <div className="relative w-96 max-w-md">
+            <div className="relative w-full sm:w-96 max-w-md">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
               <Input
                 type="text"
                 placeholder="Search notes..."
-                className="pl-10 pr-4"
+                className="w-full pl-10 pr-4"
               />
             </div>
           </div>
