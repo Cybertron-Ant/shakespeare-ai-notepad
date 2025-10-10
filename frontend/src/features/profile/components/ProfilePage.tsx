@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { motion } from "framer-motion"
 import { DashboardLayout } from "../../dashboard/components/DashboardLayout"
 import { Button } from "../../../components/ui/button"
@@ -32,12 +32,42 @@ export function ProfilePage() {
     marketing: true
   })
   const [isSaving, setIsSaving] = useState(false)
+  
+  // Profile form state
+  const [firstName, setFirstName] = useState("")
+  const [lastName, setLastName] = useState("")
+  const [email, setEmail] = useState("")
+  const [bio, setBio] = useState("")
+
+  // Initialize profile data (in real app, this would come from props/API)
+  useEffect(() => {
+    setFirstName("John")
+    setLastName("Doe")
+    setEmail("john@example.com")
+    setBio("Content creator and AI enthusiast")
+  }, [])
 
   const handleSave = async () => {
     setIsSaving(true)
-    // Mock save operation
+    
+    // Collect form data
+    const profileData = {
+      firstName,
+      lastName,
+      email,
+      bio,
+      preferences: {
+        isDarkMode,
+        notifications
+      }
+    }
+    
+    // Mock save operation - in real app, this would be an API call
+    console.log("Saving profile data:", profileData)
+    
     setTimeout(() => {
       setIsSaving(false)
+      // In real app, you might show a success toast here
     }, 1000)
   }
 
@@ -113,13 +143,19 @@ export function ProfilePage() {
                     <label className="text-sm font-medium text-gray-700 mb-1 block">
                       First Name
                     </label>
-                    <Input defaultValue="John" />
+                    <Input 
+                      value={firstName}
+                      onChange={(e) => setFirstName(e.target.value)}
+                    />
                   </div>
                   <div>
                     <label className="text-sm font-medium text-gray-700 mb-1 block">
                       Last Name
                     </label>
-                    <Input defaultValue="Doe" />
+                    <Input 
+                      value={lastName}
+                      onChange={(e) => setLastName(e.target.value)}
+                    />
                   </div>
                 </div>
                 
@@ -127,7 +163,11 @@ export function ProfilePage() {
                   <label className="text-sm font-medium text-gray-700 mb-1 block">
                     Email Address
                   </label>
-                  <Input type="email" defaultValue="john@example.com" />
+                  <Input 
+                    type="email" 
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                  />
                 </div>
                 
                 <div>
@@ -136,7 +176,8 @@ export function ProfilePage() {
                   </label>
                   <Input 
                     placeholder="Tell us about yourself..." 
-                    defaultValue="Content creator and AI enthusiast"
+                    value={bio}
+                    onChange={(e) => setBio(e.target.value)}
                   />
                 </div>
               </CardContent>
