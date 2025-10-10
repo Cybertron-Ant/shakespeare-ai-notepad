@@ -42,7 +42,7 @@ const mockNote: Note = {
 
 export function EditorPage() {
   const { noteId } = useParams()
-  const [note, setNote] = useState<Note>(noteId ? mockNote : {
+  const [note, setNote] = useState<Note>({
     id: "",
     title: "",
     content: "",
@@ -55,6 +55,27 @@ export function EditorPage() {
   const [lastSaved, setLastSaved] = useState<Date | null>(null)
 
   const isNewNote = !noteId
+
+  // Load note data when noteId changes
+  useEffect(() => {
+    if (noteId) {
+      // In a real app, this would be an API call to fetch the note by ID
+      // For now, we'll use the mock note data
+      setNote(mockNote)
+      setLastSaved(null) // Reset last saved when loading different note
+    } else {
+      // Create new empty note
+      setNote({
+        id: "",
+        title: "",
+        content: "",
+        tags: [],
+        createdAt: new Date(),
+        updatedAt: new Date()
+      })
+      setLastSaved(null)
+    }
+  }, [noteId])
 
   // Helper function to count words properly
   const getWordCount = (text: string): number => {
