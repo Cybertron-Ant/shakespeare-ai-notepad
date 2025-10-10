@@ -82,6 +82,7 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
               size="icon"
               className="lg:hidden"
               onClick={() => setIsSidebarOpen(false)}
+              aria-label="Close sidebar"
             >
               <X className="w-5 h-5" />
             </Button>
@@ -121,7 +122,7 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
                 <p className="text-sm font-medium text-gray-900 truncate">John Doe</p>
                 <p className="text-xs text-gray-500 truncate">john@example.com</p>
               </div>
-              <Button variant="ghost" size="icon">
+              <Button variant="ghost" size="icon" aria-label="Settings">
                 <Settings className="w-4 h-4" />
               </Button>
             </div>
@@ -139,6 +140,7 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
               size="icon"
               className="lg:hidden"
               onClick={() => setIsSidebarOpen(true)}
+              aria-label="Open menu"
             >
               <Menu className="w-5 h-5" />
             </Button>
@@ -155,7 +157,7 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
           </div>
 
           <div className="flex items-center gap-4">
-            <Button variant="ghost" size="icon">
+            <Button variant="ghost" size="icon" aria-label="Notifications">
               <Bell className="w-5 h-5" />
             </Button>
             <Button>
