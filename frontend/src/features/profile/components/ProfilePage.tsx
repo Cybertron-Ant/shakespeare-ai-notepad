@@ -49,6 +49,19 @@ export function ProfilePage() {
     setWriteStyle("professional")
   }, [])
 
+  // Calculate next billing date (one month from today)
+  const getNextBillingDate = () => {
+    const today = new Date()
+    const nextBilling = new Date(today)
+    nextBilling.setMonth(today.getMonth() + 1)
+    
+    return nextBilling.toLocaleDateString('en-US', {
+      month: 'short',
+      day: 'numeric',
+      year: 'numeric'
+    })
+  }
+
   const handleSave = async () => {
     setIsSaving(true)
     
@@ -291,7 +304,7 @@ export function ProfilePage() {
               <CardContent className="space-y-3">
                 <div className="text-center">
                   <div className="text-2xl font-bold text-primary-700">$12/month</div>
-                  <div className="text-sm text-primary-600">Next billing: Nov 10, 2024</div>
+                  <div className="text-sm text-primary-600">Next billing: {getNextBillingDate()}</div>
                 </div>
                 
                 <div className="space-y-2">
