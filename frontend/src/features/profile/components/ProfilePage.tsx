@@ -38,6 +38,7 @@ export function ProfilePage() {
   const [lastName, setLastName] = useState("")
   const [email, setEmail] = useState("")
   const [bio, setBio] = useState("")
+  const [writeStyle, setWriteStyle] = useState("professional")
 
   // Initialize profile data (in real app, this would come from props/API)
   useEffect(() => {
@@ -45,6 +46,7 @@ export function ProfilePage() {
     setLastName("Doe")
     setEmail("john@example.com")
     setBio("Content creator and AI enthusiast")
+    setWriteStyle("professional")
   }, [])
 
   const handleSave = async () => {
@@ -58,7 +60,8 @@ export function ProfilePage() {
       bio,
       preferences: {
         isDarkMode,
-        notifications
+        notifications,
+        writeStyle
       }
     }
     
@@ -220,11 +223,15 @@ export function ProfilePage() {
                       <p className="text-sm text-gray-600">Default tone for AI responses</p>
                     </div>
                   </div>
-                  <select className="px-3 py-1 border border-gray-300 rounded text-sm">
-                    <option>Professional</option>
-                    <option>Casual</option>
-                    <option>Creative</option>
-                    <option>Technical</option>
+                  <select 
+                    className="px-3 py-1 border border-gray-300 rounded text-sm"
+                    value={writeStyle}
+                    onChange={(e) => setWriteStyle(e.target.value)}
+                  >
+                    <option value="professional">Professional</option>
+                    <option value="casual">Casual</option>
+                    <option value="creative">Creative</option>
+                    <option value="technical">Technical</option>
                   </select>
                 </div>
               </CardContent>
