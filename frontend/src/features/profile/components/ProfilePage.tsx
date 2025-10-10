@@ -8,7 +8,6 @@ import { Avatar, AvatarFallback, AvatarImage } from "../../../components/ui/avat
 import { Badge } from "../../../components/ui/badge"
 import { 
   User, 
-  Mail, 
   Calendar, 
   Settings, 
   Bell,
@@ -21,7 +20,8 @@ import {
   Palette,
   Save,
   Crown,
-  Zap
+  Zap,
+  FileText
 } from "lucide-react"
 
 export function ProfilePage() {
@@ -75,7 +75,7 @@ export function ProfilePage() {
     { label: "Notes Created", value: "127", icon: User },
     { label: "AI Interactions", value: "1,234", icon: Zap },
     { label: "Days Active", value: "45", icon: Calendar },
-    { label: "Words Written", value: "25.6K", icon: Mail }
+    { label: "Words Written", value: "25.6K", icon: FileText }
   ]
 
   return (
