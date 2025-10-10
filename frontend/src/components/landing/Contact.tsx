@@ -24,21 +24,32 @@ export function Contact() {
     message: ""
   })
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [successMessage, setSuccessMessage] = useState("")
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setIsSubmitting(true)
+    setSuccessMessage("") // Clear any previous success message
     
     // Mock form submission
     setTimeout(() => {
       setIsSubmitting(false)
       setFormData({ name: "", email: "", subject: "", message: "" })
-      // In a real app, you'd show a success message
+      setSuccessMessage("Thank you! Your message has been sent successfully. We'll get back to you soon.")
+      
+      // Auto-clear success message after 5 seconds
+      setTimeout(() => {
+        setSuccessMessage("")
+      }, 5000)
     }, 2000)
   }
 
   const handleInputChange = (field: string, value: string) => {
     setFormData(prev => ({ ...prev, [field]: value }))
+    // Clear success message when user starts typing again
+    if (successMessage) {
+      setSuccessMessage("")
+    }
   }
 
   const contactMethods = [
