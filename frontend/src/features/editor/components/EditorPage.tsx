@@ -56,6 +56,13 @@ export function EditorPage() {
 
   const isNewNote = !noteId
 
+  // Helper function to count words properly
+  const getWordCount = (text: string): number => {
+    const trimmed = text.trim()
+    if (!trimmed) return 0
+    return trimmed.split(/\s+/).length
+  }
+
   const handleSave = async () => {
     setIsSaving(true)
     // Mock save operation
@@ -243,7 +250,7 @@ export function EditorPage() {
               <div className="text-xs text-gray-500 border-t border-gray-200 pt-4">
                 Created {formatRelativeTime(note.createdAt)} • 
                 Last updated {formatRelativeTime(note.updatedAt)} • 
-                {note.content.split(' ').length} words
+                {getWordCount(note.content)} words
               </div>
             )}
           </motion.div>
