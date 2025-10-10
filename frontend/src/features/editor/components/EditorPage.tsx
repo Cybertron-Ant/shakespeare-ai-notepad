@@ -115,6 +115,23 @@ export function EditorPage() {
     }))
   }
 
+  const handleTagKeyDown = (e: React.KeyboardEvent, tag: string) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault()
+      handleRemoveTag(tag)
+    }
+  }
+
+  const handleAddTagKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'Enter') {
+      const value = e.currentTarget.value.trim()
+      if (value) {
+        handleAddTag(value)
+        e.currentTarget.value = ''
+      }
+    }
+  }
+
   // Auto-save effect (mock)
   useEffect(() => {
     if (!isNewNote && (note.title || note.content)) {
@@ -232,26 +249,31 @@ export function EditorPage() {
             {/* Tags */}
             <div className="flex items-center gap-2 flex-wrap">
               <Tags className="w-4 h-4 text-gray-400" />
+              <span id="tags-label" className="sr-only">Tags for this note</span>
               {note.tags.map((tag) => (
                 <Badge
                   key={tag}
                   variant="secondary"
-                  className="cursor-pointer hover:bg-gray-200"
+                  className="cursor-pointer hover:bg-gray-200 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-1"
                   onClick={() => handleRemoveTag(tag)}
+                  onKeyDown={(e) => handleTagKeyDown(e, tag)}
+                  tabIndex={0}
+                  role="button"
+                  aria-label={`Remove tag ${tag}`}
                 >
                   {tag} ×
                 </Badge>
               ))}
+              <label htmlFor="tag-input" className="sr-only">
+                Add a new tag
+              </label>
               <input
+                id="tag-input"
                 type="text"
                 placeholder="Add tag..."
-                className="text-sm bg-transparent border-0 outline-0 placeholder:text-gray-400"
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter') {
-                    handleAddTag(e.currentTarget.value.trim())
-                    e.currentTarget.value = ''
-                  }
-                }}
+                className="text-sm bg-transparent border-0 outline-0 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-1 rounded px-1"
+                onKeyDown={handleAddTagKeyDown}
+                aria-describedby="tags-label"
               />
             </div>
 
