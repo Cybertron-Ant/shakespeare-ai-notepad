@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { motion } from "framer-motion"
 import { Button } from "../../../components/ui/button"
 import { Input } from "../../../components/ui/input"
@@ -23,7 +23,27 @@ interface DashboardLayoutProps {
 
 export function DashboardLayout({ children }: DashboardLayoutProps) {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false)
+  const [isDesktop, setIsDesktop] = useState(false)
   const location = useLocation()
+
+  // Media query to detect desktop breakpoint
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(min-width: 1024px)')
+    
+    const handleMediaChange = (e: MediaQueryListEvent) => {
+      setIsDesktop(e.matches)
+    }
+    
+    // Set initial value
+    setIsDesktop(mediaQuery.matches)
+    
+    // Listen for changes
+    mediaQuery.addEventListener('change', handleMediaChange)
+    
+    return () => {
+      mediaQuery.removeEventListener('change', handleMediaChange)
+    }
+  }, [])
 
   const navigation = [
     { name: "Dashboard", href: "/dashboard", icon: Home, current: location.pathname === "/dashboard" },
@@ -43,8 +63,8 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
 
       {/* Sidebar */}
       <motion.div
-        initial={{ x: -280 }}
-        animate={{ x: isSidebarOpen ? 0 : -280 }}
+        initial={{ x: isDesktop ? 0 : -280 }}
+        animate={{ x: isDesktop ? 0 : (isSidebarOpen ? 0 : -280) }}
         transition={{ duration: 0.3, ease: "easeInOut" }}
         className="fixed inset-y-0 left-0 z-50 w-72 bg-white border-r border-gray-200 lg:translate-x-0 lg:static lg:inset-0"
       >
