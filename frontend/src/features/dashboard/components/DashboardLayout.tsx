@@ -63,7 +63,7 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
 
       {/* Sidebar */}
       <motion.div
-        initial={{ x: isDesktop ? 0 : -280 }}
+        initial={false}
         animate={{ x: isDesktop ? 0 : (isSidebarOpen ? 0 : -280) }}
         transition={{ duration: 0.3, ease: "easeInOut" }}
         className="fixed inset-y-0 left-0 z-50 w-72 bg-white border-r border-gray-200 lg:translate-x-0 lg:static lg:inset-0"
