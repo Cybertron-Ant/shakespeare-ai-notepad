@@ -94,6 +94,20 @@ export function ProfilePage() {
     { label: "Words Written", value: "25.6K", icon: FileText }
   ]
 
+  // Apply dark mode to document root when isDarkMode changes
+  useEffect(() => {
+    if (isDarkMode) {
+      document.documentElement.classList.add('dark')
+    } else {
+      document.documentElement.classList.remove('dark')
+    }
+    
+    // Cleanup on unmount
+    return () => {
+      document.documentElement.classList.remove('dark')
+    }
+  }, [isDarkMode])
+
   return (
     <DashboardLayout>
       <div className="max-w-4xl mx-auto space-y-6">
